@@ -120,6 +120,14 @@
         ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
     </style>
+
+<style id="new-ui-safe">
+button{transition:transform .18s,box-shadow .18s}
+button:hover{transform:translateY(-1px)}
+.bg-white{border-radius:20px}
+html.dark .bg-white{background:#0f172a!important}
+html:not(.dark) .bg-white{background:#ffffff!important}
+</style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 h-full flex flex-col lg:flex-row overflow-hidden transition-colors duration-200">
 
