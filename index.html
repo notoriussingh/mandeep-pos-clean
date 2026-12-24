@@ -5614,6 +5614,15 @@ html:not(.dark) .bg-white{background:#ffffff!important}
 <body>
 ${customerCopyHtml}
 ${merchantCopyHtml}
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyD5TqNxWMzjb7A-0Qy20DWahUvzP2HLwYQ",authDomain:"mandeep-pos.firebaseapp.com",projectId:"mandeep-pos",storageBucket:"mandeep-pos.firebasestorage.app",messagingSenderId:"899202961171",appId:"1:899202961171:web:c9adcf5d4c5017ccb914e6"});
+const db=getFirestore(app);const ref=doc(db,"pos","state");let applying=false,last="";
+onSnapshot(ref,snap=>{if(!snap.exists())return;const data=snap.data().json;if(!data||data===last)return;last=data;applying=true;localStorage.setItem('hardware_shop_final_pos_v4',data);setTimeout(()=>location.reload(),300);});
+setInterval(async()=>{if(applying)return;const cur=localStorage.getItem('hardware_shop_final_pos_v4');if(cur&&cur!==last){last=cur;try{await setDoc(ref,{json:cur,updated:Date.now()})}catch(e){console.log(e)}}},3000);
+</script>
 </body>
 </html>`;
         }
