@@ -1,0 +1,81 @@
+{
+  "name": "mandeep-glass-ply-pos",
+  "version": "21.0.0",
+  "description": "Mandeep Glass & Ply \u2014 Offline POS, Inventory, GST Billing & Khata Book",
+  "main": "main.js",
+  "author": {
+    "name": "Mandeep Glass & Ply Co.",
+    "email": "billa162@icloud.com"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux deb rpm --publish never"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mandeepglassply.pos",
+    "productName": "Mandeep Glass & Ply POS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "manifest.json",
+      "sw.js",
+      "icon.ico",
+      "icon-180.png",
+      "icon-192.png",
+      "icon-512.png"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mandeep POS"
+    },
+    "linux": {
+      "icon": "icon-512.png",
+      "category": "Office",
+      "maintainer": "Mandeep Glass & Ply Co. <billa162@icloud.com>",
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "rpm",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "homepage": "https://notoriussingh.github.io/mandeep-pos/"
+}
