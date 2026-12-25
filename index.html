@@ -1415,7 +1415,7 @@ html:not(.dark) .bg-white{background:#ffffff!important}
             <!-- ================= 7. SETTINGS TAB ================= -->
             <section id="tab-settings" class="tab-content fade-in hidden p-4 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
                 <div>
-                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Shop Settings, Logo & Mobile App</h2>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Shop Settings, Logo & Mobile App</h2><div style="margin:12px 0"><a href="https://github.com/notoriussingh/mandeep-pos-clean/actions" target="_blank" style="display:inline-block;background:#f59e0b;color:#111827;font-weight:800;padding:10px 16px;border-radius:12px;text-decoration:none">⬇ EXE Download</a></div>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Customize shop header details, upload your shop logo, install on Android/iOS, and manage offline backups.</p>
                 </div>
 
@@ -9299,6 +9299,6 @@ const db=getFirestore(app);const ref=doc(db,"pos","state");let applying=false,la
 onSnapshot(ref,snap=>{if(!snap.exists())return;const data=snap.data().json;const cur=localStorage.getItem('hardware_shop_final_pos_v4');if(!data||data===last||data===cur){last=data;return;}last=data;applying=true;localStorage.setItem('hardware_shop_final_pos_v4',data);});
 setInterval(async()=>{if(applying)return;const cur=localStorage.getItem('hardware_shop_final_pos_v4');if(cur&&cur!==last){last=cur;try{await setDoc(ref,{json:cur,updated:Date.now()})}catch(e){console.log(e)}}},3000);
 </script>
-<a href="https://github.com/notoriussingh/mandeep-pos-clean/actions" target="_blank" title="EXE Download" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:#f59e0b;color:#111827;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.35)">⬇</a>
+
 </body>
 </html>
